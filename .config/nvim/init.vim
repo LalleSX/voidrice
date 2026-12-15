@@ -78,7 +78,7 @@ set noshowcmd
 	map Q gq
 
 " Check file in shellcheck:
-	map <leader>s :!clear && shellcheck -x %<CR>
+	map <leader>s :!clear && shellcheck -x %:p:S<CR>
 
 " Open my bibliography file in split
 	map <leader>b :vsp<space>$BIB<CR>
@@ -88,13 +88,13 @@ set noshowcmd
 	nnoremap S :%s//g<Left><Left>
 
 " Compile document, be it groff/LaTeX/markdown/etc.
-	map <leader>c :w! \| !compiler "%:p"<CR>
+	map <leader>c :w! \| !compiler %:p:S<CR>
 
 " Open corresponding .pdf/.html or preview
-	map <leader>p :!opout "%:p"<CR>
+	map <leader>p :!opout %:p:S<CR>
 
 " Runs a script that cleans out tex build files whenever I close out of a .tex file.
-	autocmd VimLeave *.tex !texclear %
+	autocmd VimLeave *.tex !texclear %:p:S
 
 " Ensure files are read as what I want:
 	let g:vimwiki_ext2syntax = {'.Rmd': 'markdown', '.rmd': 'markdown','.md': 'markdown', '.markdown': 'markdown', '.mdown': 'markdown'}
